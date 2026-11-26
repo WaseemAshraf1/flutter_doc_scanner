@@ -123,7 +123,9 @@ class FlutterDocScannerPlugin : MethodCallHandler, ActivityResultListener,
             .setPageLimit(pageLimit)
             .setScannerMode(scannerMode)
             // DocuScan: manual capture only (hides the Auto/Manual toggle).
-            .setCaptureMode(GmsDocumentScannerOptions.CAPTURE_MODE_MANUAL)
+            .setScannerMode(
+                GmsDocumentScannerOptions.SCANNER_MODE_FULL
+            )
         if (resultFormats.isNotEmpty()) {
             val firstFormat = resultFormats.first()
             val remainingFormats = resultFormats.drop(1).toIntArray()
